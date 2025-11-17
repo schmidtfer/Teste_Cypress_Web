@@ -1,9 +1,3 @@
-//quando eu tiver um elemento que vai ser chmado mais de uma vez, ao invés de escrever sempre ele posso fazer
-//dessa forma:
-//const botaoCadastrar = '#btnRegister'
-
-// aí ao chamar ele no get, passo como parametro o
-//  cy.get(botaoCadastrar)
 
 //se por acaso esse elemento  precisar ser alterado em algum momento,
 // eu vou direto na const e altero e em todos get, ele muda automaticamente. não fica chumbado em código
@@ -19,6 +13,7 @@ const elements = {             //crio um objeto
   },
   message: {
     error: "#errorMessageFirstName",
+    errorEmail: "#errorMessageFirstName",
     errorPassword: ".errorLabel",
     messageSucess:"#swal2-title",
     submessage:"#swal2-html-container",
@@ -54,6 +49,11 @@ Cypress.Commands.add("messageError", () => {
   Cypress.Commands.add("messageErrorPassword", () => {
    cy.get(elements.message.errorPassword).should('have.text', 'O campo senha deve ter pelo menos 6 dígitos');
 });
+
+  Cypress.Commands.add("messageErrorEmail", () => {
+   cy.get(elements.message.errorEmail).should('have.text', 'O campo e-mail deve ser prenchido corretamente');
+});
+
 
 Cypress.Commands.add("messageSucess", (name) => {
   cy.get(elements.message.messageSucess).should("have.text", "Cadastro realizado!");

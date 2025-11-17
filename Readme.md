@@ -7,15 +7,16 @@ Simulei o fluxo de acesso à homepage, login e cadastro de um site.
 
 🔹No projeto, também utilizei fixtures, com o objetivo de criar e gerenciar dados de teste de forma externa, ao invés de inserir diretamente no código, eu os armazenei em arquivos JSON.
 
-🔹 Integrei o reporter Mochawesome para gerar relatórios de teste em HTML, proporcionando uma visualização clara dos resultados. ✅
+🔹 Integrei o reporter Mochawesome para gerar relatórios de teste em HTML, proporcionando uma visualização clara dos resultados. 
 
+🔹 Finalizei ajustando o viewport para vários tipos de dispositivos móveis.
 
 # Instalação
  npm install -y (pacote node) cria o package.json;
 npm install cypress (cria o package-lock.json, gitigonre)
 
-# Rodar o teste
-npx cypress open
+# Rodar o teste UI, rodando teste no terminal:
+npx cypress open  ,   npx cypress run
 
 # Page object:  cypress.commands.add    //metade do cadastro.cy.js sem page object
 -Organização
@@ -26,17 +27,3 @@ npx cypress open
 npm install cypress-mochawesome-reporter 
 npx cypress run --reporter mochawesome    //roda local
 
-# .Env .gitignore
-instalando plugin para .env -> npm install cypress-dotenv --save-dev
-
-e ADD no cypress.config.js:
-
-const dotenvPlugin = require('cypress-dotenv');
-module.exports = {
-  e2e: {
-    setupNodeEvents(on, config) {
-      config = dotenvPlugin(config);
-      return config;
-    }
-  }
-};

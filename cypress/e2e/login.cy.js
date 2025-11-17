@@ -2,8 +2,16 @@
 
 const dadosLogin = require("../fixtures/login.json");
 
+const telas = ["desktop", "iphone-6", "samsung-s10", "ipad-mini"];
+
+telas.forEach((tela) => {
+
 describe("Login", () => {
     beforeEach(() => {
+
+        if (tela !== "desktop") {
+        cy.viewport(tela);
+      }
         //garante que cada teste começe na página de login
         cy.acessarLogin();
     });
@@ -31,4 +39,5 @@ describe("Login", () => {
         cy.validarEmailInvalido();
     });
 
+});
 });

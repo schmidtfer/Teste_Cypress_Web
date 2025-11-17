@@ -1,6 +1,6 @@
 
-//#uma boa prática é dividir os elementos (botão, mensagens) das
-//e as ações/métodos/funções. Aí posso criar um OBJETO
+//#uma boa prática é dividir os elementos (botão, mensagens) criando um Objeto
+
 const elements = {
   buttons: {
     Login: '#btnLogin'   //não pode ter o mesmo nome de outro comando do cadastro-commands.js
@@ -36,7 +36,6 @@ Cypress.Commands.add('salvarLogin', () => {
    cy.get(elements.buttons.Login)
     .click()
 })
-
 
 Cypress.Commands.add('validarMensagemSucesso', () => {
     cy.get('#swal2-title').should('have.text', 'Login realizado')
