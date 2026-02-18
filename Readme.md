@@ -18,7 +18,7 @@ npm install cypress (cria o package-lock.json, gitigonre)
 # Rodar o teste UI, rodando teste no terminal:
 npx cypress open  ,   npx cypress run
 
-# Page object:  cypress.commands.add    //metade do cadastro.cy.js sem page object
+# Pasta Support ->   Page object serve para:  
 -Organização
 -Reaproveitamento de código
 -Manutenção facilitada
